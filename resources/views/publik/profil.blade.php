@@ -30,7 +30,7 @@
                 <h2 class="text-2xl font-bold text-gray-900 mb-4">Sejarah Desa Blumbang</h2>
                 <div class="prose max-w-none text-gray-600 leading-relaxed space-y-4">
                     @if(isset($profil) && $profil->history)
-                        {!! $profil->history !!}
+                        {!! \App\Support\SafeHtml::clean($profil->history) !!}
                     @else
                         <p>Belum ada data sejarah desa.</p>
                     @endif
@@ -45,7 +45,7 @@
                     <h2 class="text-xl font-bold mb-4">Visi Desa Blumbang</h2>
                     <div class="prose prose-invert max-w-none text-green-100 text-lg font-serif italic">
                         @if(isset($profil) && $profil->vision)
-                            {!! $profil->vision !!}
+                            {!! \App\Support\SafeHtml::clean($profil->vision) !!}
                         @else
                             <p>Belum ada data visi.</p>
                         @endif
@@ -56,7 +56,7 @@
                     <h2 class="text-xl font-bold text-gray-900 mb-4">Misi Desa Blumbang</h2>
                     <div class="prose max-w-none text-gray-700">
                         @if(isset($profil) && $profil->mission)
-                            {!! $profil->mission !!}
+                            {!! \App\Support\SafeHtml::clean($profil->mission) !!}
                         @else
                             <p>Belum ada data misi.</p>
                         @endif
@@ -70,7 +70,7 @@
                 <h2 class="text-2xl font-bold text-gray-900 mb-6">Kondisi Geografis</h2>
                 <div class="prose max-w-none text-gray-700">
                     @if(isset($profil) && $profil->geography)
-                        {!! $profil->geography !!}
+                        {!! \App\Support\SafeHtml::clean($profil->geography) !!}
                     @else
                         <p>Belum ada data geografis.</p>
                     @endif
@@ -114,7 +114,7 @@
                 <div class="pt-6 border-t border-gray-100">
                     <h3 class="text-lg font-bold text-gray-900 mb-4">Informasi Tambahan</h3>
                     <div class="prose max-w-none text-gray-700">
-                        {!! $profil->general_information !!}
+                        {!! \App\Support\SafeHtml::clean($profil->general_information) !!}
                     </div>
                 </div>
                 @endif

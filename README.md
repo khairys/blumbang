@@ -1,5 +1,7 @@
 # Website Desa Blumbang
 
+[![CI](https://github.com/khairys/blumbang/actions/workflows/ci.yml/badge.svg)](https://github.com/khairys/blumbang/actions/workflows/ci.yml)
+
 A village information portal and content management system for Desa Blumbang, built during my UNDIP Community Service Program (KKN) in 2026. Village officials can manage all content without technical help after the program ends.
 
 The site also hosts the program's educational content on processed corn products as part of a stunting-prevention campaign.
@@ -19,6 +21,12 @@ The site also hosts the program's educational content on processed corn products
 ## Tech stack
 PHP 8.3 · Laravel 13 · Laravel Breeze (auth) · Blade · Tailwind CSS · Vite · SQLite (default) or MySQL · PHPUnit
 
+## Security
+- **Safe rich text:** news, announcements, services, and profile pages are written in a rich-text editor. Everything is passed through an HTML sanitizer (`app/Support/SafeHtml.php`, HTML Purifier) before it is shown, so scripts and event handlers in stored content are removed.
+- **Map embeds:** only Google Maps embed links are accepted and rendered.
+- **No default passwords:** the development seeder reads `ADMIN_SEED_PASSWORD` from `.env` or generates a random one.
+- **Automated checks:** GitHub Actions runs the test suite (including XSS tests) and a dependency vulnerability audit on every push.
+
 ## Documentation
 The project was planned before implementation. The planning documents (Indonesian) are in the repository root:
 
@@ -34,9 +42,9 @@ The project was planned before implementation. The planning documents (Indonesia
 ```bash
 composer install
 npm install && npm run build
-cp .env.example .env
+cp .env.example .env         # optionally set ADMIN_SEED_PASSWORD
 php artisan key:generate
-php artisan migrate --seed
+php artisan migrate --seed   # prints a generated admin password unless ADMIN_SEED_PASSWORD is set
 php artisan serve
 ```
 

@@ -352,7 +352,7 @@
                     <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-gray-100 h-52 flex items-center justify-center mb-4">
                         @if(isset($pengaturan) && $pengaturan->maps_embed)
                             <div class="w-full h-full">
-                                {!! $pengaturan->maps_embed !!}
+                                {!! \App\Support\SafeHtml::mapsEmbed($pengaturan->maps_embed) !!}
                             </div>
                         @else
                             <div class="text-center text-gray-400 p-6">
@@ -366,7 +366,7 @@
                         <h4 class="text-sm font-bold text-green-800 mb-2">⏰ Jam Pelayanan</h4>
                         <div class="prose prose-sm prose-green">
                             @if(isset($pengaturan) && $pengaturan->operating_hours)
-                                {!! $pengaturan->operating_hours !!}
+                                {!! \App\Support\SafeHtml::clean($pengaturan->operating_hours) !!}
                             @else
                                 <div class="space-y-1.5 text-xs text-green-700">
                                     <div class="flex justify-between"><span>Senin – Kamis</span><span class="font-medium">08.00 – 15.00</span></div>
@@ -423,7 +423,7 @@
                 </div>
                 <h3 class="text-xl font-bold text-gray-900 mb-3">{{ $popup_pengumuman->title }}</h3>
                 <div class="text-gray-600 text-sm leading-relaxed mb-6 line-clamp-3">
-                    {!! strip_tags($popup_pengumuman->content) !!}
+                    {{ strip_tags($popup_pengumuman->content) }}
                 </div>
                 
                 <a href="{{ route('publik.pengumuman.show', $popup_pengumuman->slug) }}" class="block w-full py-3 px-4 bg-green-600 hover:bg-green-700 text-white text-center font-medium rounded-xl transition-colors">

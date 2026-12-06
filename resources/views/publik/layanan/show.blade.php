@@ -21,19 +21,19 @@
         @if($layanan->description)
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
             <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2"><span>📋</span> Tentang Layanan Ini</h2>
-            <div class="prose prose-purple max-w-none text-gray-700 leading-relaxed">{!! $layanan->description !!}</div>
+            <div class="prose prose-purple max-w-none text-gray-700 leading-relaxed">{!! \App\Support\SafeHtml::clean($layanan->description) !!}</div>
         </div>
         @endif
         @if($layanan->requirements)
         <div class="bg-blue-50 rounded-2xl border border-blue-100 p-6">
             <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2"><span>📎</span> Persyaratan Administrasi</h2>
-            <div class="prose prose-blue max-w-none text-gray-700">{!! $layanan->requirements !!}</div>
+            <div class="prose prose-blue max-w-none text-gray-700">{!! \App\Support\SafeHtml::clean($layanan->requirements) !!}</div>
         </div>
         @endif
         @if($layanan->service_flow)
         <div class="bg-green-50 rounded-2xl border border-green-100 p-6">
             <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2"><span>🔄</span> Alur Pelayanan</h2>
-            <div class="prose prose-green max-w-none text-gray-700">{!! $layanan->service_flow !!}</div>
+            <div class="prose prose-green max-w-none text-gray-700">{!! \App\Support\SafeHtml::clean($layanan->service_flow) !!}</div>
         </div>
         @endif
         <div class="bg-amber-50 rounded-2xl border border-amber-100 p-6 flex flex-wrap gap-6">

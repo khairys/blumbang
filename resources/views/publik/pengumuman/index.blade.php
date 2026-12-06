@@ -29,7 +29,7 @@
                                 <span class="flex-shrink-0 text-xs font-semibold px-3 py-1 rounded-full bg-green-100 text-green-700">Aktif</span>
                             @endif
                         </div>
-                        <div class="text-sm text-gray-600 leading-relaxed mb-3 prose prose-sm max-w-none">{!! $p->content !!}</div>
+                        <div class="text-sm text-gray-600 leading-relaxed mb-3 prose prose-sm max-w-none">{!! \App\Support\SafeHtml::clean($p->content) !!}</div>
                         <div class="flex items-center gap-4 text-xs text-gray-400">
                             <span>📅 Diumumkan: {{ $p->published_at ? \Carbon\Carbon::parse($p->published_at)->format('d M Y') : $p->created_at->format('d M Y') }}</span>
                             @if($p->attachment)

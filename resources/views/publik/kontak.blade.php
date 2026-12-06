@@ -49,7 +49,7 @@
                     <h2 class="font-bold text-green-800 mb-4">⏰ Jam Pelayanan</h2>
                     <div class="space-y-2.5">
                         @if($pengaturan?->operating_hours)
-                        <div class="text-sm text-green-800 prose prose-sm max-w-none prose-green">{!! $pengaturan->operating_hours !!}</div>
+                        <div class="text-sm text-green-800 prose prose-sm max-w-none prose-green">{!! \App\Support\SafeHtml::clean($pengaturan->operating_hours) !!}</div>
                         @else
                         @php
                         $jams = [['Senin', '08.00 – 15.00 WIB'],['Selasa', '08.00 – 15.00 WIB'],['Rabu', '08.00 – 15.00 WIB'],['Kamis', '08.00 – 15.00 WIB'],['Jumat', '08.00 – 11.00 WIB'],['Sabtu', 'Tutup'],['Minggu', 'Tutup']];
@@ -96,7 +96,7 @@
                 <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
                     @if(isset($pengaturan) && $pengaturan->maps_embed)
                         <div class="h-72 w-full">
-                            {!! $pengaturan->maps_embed !!}
+                            {!! \App\Support\SafeHtml::mapsEmbed($pengaturan->maps_embed) !!}
                         </div>
                     @else
                     <div class="h-72 bg-gray-100 flex items-center justify-center">

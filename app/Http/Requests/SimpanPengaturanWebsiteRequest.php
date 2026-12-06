@@ -22,7 +22,11 @@ class SimpanPengaturanWebsiteRequest extends FormRequest
             'facebook'     => 'nullable|string|max:255',
             'instagram'    => 'nullable|string|max:255',
             'youtube'      => 'nullable|url|max:255',
-            'maps_embed'   => 'nullable|string',
+            'maps_embed'   => ['nullable', 'string', function (string $attribute, mixed $value, \Closure $fail) {
+                if (filled($value) && \App\Support\SafeHtml::mapsEmbed($value) === '') {
+                    $fail('Gunakan kode embed atau URL dari Google Maps (https://www.google.com/maps/embed...).');
+                }
+            }],
             'operating_hours' => 'nullable|string',
             'logo'         => 'nullable|image|max:2048',
             'favicon'      => 'nullable|image|max:512',

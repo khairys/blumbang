@@ -25,7 +25,7 @@
             @endif
             <div class="p-8 md:p-12">
                 <div class="prose prose-lg prose-amber max-w-none text-gray-700">
-                    {!! $produk->content !!}
+                    {!! \App\Support\SafeHtml::clean($produk->content) !!}
                 </div>
                 
                 <div class="mt-12 pt-8 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">

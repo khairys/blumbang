@@ -14,7 +14,7 @@
             <div class="flex-1">
                 <p class="font-bold text-green-800">Jam Pelayanan Kantor Desa</p>
                 @if($pengaturan?->operating_hours)
-                <div class="text-sm text-green-700 mt-1 prose prose-sm max-w-none prose-green">{!! $pengaturan->operating_hours !!}</div>
+                <div class="text-sm text-green-700 mt-1 prose prose-sm max-w-none prose-green">{!! \App\Support\SafeHtml::clean($pengaturan->operating_hours) !!}</div>
                 @else
                 <p class="text-sm text-green-700">Senin – Kamis: 08.00 – 15.00 WIB &nbsp;|&nbsp; Jumat: 08.00 – 11.00 WIB &nbsp;|&nbsp; Sabtu – Minggu: Tutup</p>
                 @endif
@@ -42,7 +42,7 @@
                         <div class="mb-4">
                             <p class="text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">Persyaratan:</p>
                             <div class="prose prose-sm prose-purple max-w-none text-gray-600">
-                                {!! $l->requirements !!}
+                                {!! \App\Support\SafeHtml::clean($l->requirements) !!}
                             </div>
                         </div>
                         @endif
